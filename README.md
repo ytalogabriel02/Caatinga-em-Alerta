@@ -24,3 +24,16 @@ Existem dados públicos de monitoramento por satélite (INPE, MapBiomas), mas el
 **Quem sofre:** moradores e produtores rurais, estudantes e professores da região e entidades interessadas na preservação ambiental.
 
 **Nossa solução:** uma plataforma web com mapa de ocorrências, denúncia colaborativa com localização e foto, e conteúdos educativos sobre a Caatinga, os riscos do uso do fogo e alternativas de manejo sustentável.
+
+## Como utilizamos a IA
+
+Para que o protótipo fosse criado, utilizamos a IA Figma Make, no qual é uma ferramenta bem flexível quanto ao manuseio do usuário no próprio protótipo. O nosso grupo o escolheu Inteligência Artificial não só por causa dessa liberdade, mas também por a gente já ter usado a ferramenta de edição Figma anteriormente.
+
+**O prompt:** 
+
+**Resultado final:** 
+Não conseguimos acessar as versões antigas do nosso protótipo, por isso, a seguir mostraremos a versão final do nosso projeto.
+![Página de listagem de ocorrências](./prototipo/pagina-inicial.png)
+![Página de login](./prototipo/pagina-listagem-ocorrencias.png)
+![Página de detalhes da ocorrência](./prototipo/pagina-detalhe-ocorrencia.png)
+![Página de cadastro de denúncia](./prototipo/pagina-cadastro-ocorrencia.png)
