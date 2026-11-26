@@ -29,7 +29,7 @@ Existem dados públicos de monitoramento por satélite (INPE, MapBiomas), mas el
 
 Para que o protótipo fosse criado, utilizamos a IA Figma Make, no qual é uma ferramenta bem flexível quanto ao manuseio do usuário no próprio protótipo. O nosso grupo o escolheu Inteligência Artificial não só por causa dessa liberdade, mas também por a gente já ter usado a ferramenta de edição Figma anteriormente.
 
-**O prompt:** 
+**O prompt:** Faça um protótipo de como seria um site de acordo com as informações presente nesse arquivo em que descrevemos a introdução e os objetivos do que terão no nosso website. Queremos um desing bonito e sofisticado, queremos algo profissional, minimalista, que tenha uma tabela de cores que combinem entre sí e que tenham haver com o tema. Capriche nesse protótipo pois queremos algo bem bonito. 
 
 **Resultado final:** 
 Não conseguimos acessar as versões antigas do nosso protótipo, por isso, a seguir mostraremos a versão final do nosso projeto.
