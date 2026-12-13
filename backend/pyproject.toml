@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "API do sistema Caatinga em Alerta"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -13,6 +13,3 @@ dependencies = [
     "python-multipart>=0.0.34",
     "sqlalchemy[asyncio]>=2.1.10",
 ]
-
-[project.scripts]
-backend = "backend:main"
