@@ -40,7 +40,7 @@ Esse comando cria a pasta `.venv` e instala tudo o que está no `pyproject.toml`
 - `fastapi[standard]`: framework da API (já inclui o uvicorn)
 - `sqlalchemy[asyncio]`: ORM assíncrono
 - `psycopg[binary]`: driver do PostgreSQL
-- `passlib[bcrypt]` e `bcrypt==4.0.1`: hash de senha
+- `passlib[bcrypt]`: hash de senha (a senha passa por SHA-256 antes do bcrypt)
 - `pyjwt`: geração e validação do token JWT
 - `python-dotenv`: leitura do arquivo `.env`
 
