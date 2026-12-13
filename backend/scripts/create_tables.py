@@ -3,7 +3,7 @@ import asyncio
 import app.models
 from app.core.database import Base, engine
 
-async def criar_tabela() -> None:
+async def criar_tabelas() -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     await engine.dispose()
