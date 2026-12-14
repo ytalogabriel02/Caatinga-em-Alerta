@@ -10,6 +10,6 @@ class Usuario(Base):
     municipio_id: Mapped[int | None] = mapped_column(ForeignKey("municipios.id"))
     nome_completo: Mapped[str]
     email: Mapped[str] = mapped_column(unique=True)
-    tipo_usuario: Mapped[str] = mapped_column(Enum("administrador", "monitor", "cidadao", name="tipo_usuario"), default="usuario")
+    tipo_usuario: Mapped[str] = mapped_column(Enum("administrador", "monitor", "cidadao", name="tipo_usuario"), default="cidadao")
     status: Mapped[str] = mapped_column(Enum("ativo", "inativo", "bloqueado", name="status_usuario"), default="ativo")
     senha_hash: Mapped[str]
