@@ -17,9 +17,9 @@ class Ocorrencia(Base):
     descricao: Mapped[str] = mapped_column(Text)
 
     usuario_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("usuarios.id"))
-    nivel_risco: Mapped[str] = mapped_column(Enum("baixo", "medio", "alto", "critico", name="nivel_risco"))
-    prioridade: Mapped[str] = mapped_column(Enum("baixa", "media", "alta", name="prioridade_ocorrencia"))
-    origem_registro: Mapped[str] = mapped_column(Enum("cidadao", "monitor", name="origem_registro"))
+    nivel_risco: Mapped[str] = mapped_column(Enum("baixo", "medio", "alto", name="nivel_risco"))
+    prioridade: Mapped[str] = mapped_column(Enum("normal", "alta", "urgente", name="prioridade_ocorrencia"))
+    origem_registro: Mapped[str] = mapped_column(Enum("cidadao", "monitor", "sistema", name="origem_registro"))
     anonima: Mapped[bool] = mapped_column(default=False)
 
     extensao_estimada: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
