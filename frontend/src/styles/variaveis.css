@@ -1,0 +1,38 @@
+:root {
+  /* --- Cores principais (confirmadas na amostragem do protótipo) --- */
+  --cor-primaria: #033f2e;        /* verde escuro: nav, títulos, rodapé */
+  --cor-primaria-hover: #0b5a41;  /* estimativa, pra hover/estados ativos */
+  --cor-destaque: #c1543a;        /* terracota: botões de ação (CTAs) */
+  --cor-destaque-hover: #a8432e;  /* estimativa, pra hover */
+  --cor-aviso: #d99a4e;           /* âmbar: tag "Desmatamento", "Em validação" */
+
+  /* --- Cores de status (estimadas, confira no Figma se precisar de exatidão) --- */
+  --cor-sucesso: #2e6b4f;   /* "Confirmada" / "Resolvida" */
+  --cor-info: #2b3a55;      /* "Encaminhada" */
+  --cor-perigo: #c1543a;    /* reaproveita o terracota pra "Queimada" / erros */
+
+  /* --- Fundo e superfícies --- */
+  --cor-fundo: #f4f0e8;     /* creme: fundo geral do site */
+  --cor-branco: #ffffff;    /* cards, inputs */
+  --cor-borda: #e3dfd4;     /* bordas de input e divisórias (estimativa) */
+
+  /* --- Texto --- */
+  --cor-texto: #1f2421;        /* texto principal (estimativa, escuro neutro) */
+  --cor-texto-claro: #6b6b63;  /* texto secundário/legendas (estimativa) */
+  --cor-texto-sobre-escuro: #f4f0e8; /* texto em cima do verde escuro/terracota */
+
+  /* --- Tipografia --- */
+  --fonte-titulo: "Playfair Display", Georgia, serif; /* serifada dos títulos — confirme o nome exato no Figma */
+  --fonte-base: "Inter", "Segoe UI", Arial, sans-serif;
+
+  /* --- Espaçamentos --- */
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 16px;
+  --espaco-lg: 32px;
+  --espaco-xl: 48px;
+
+  /* --- Bordas --- */
+  --raio-padrao: 8px;
+  --raio-pill: 999px; /* pras tags arredondadas tipo "QUEIMADA" */
+}
