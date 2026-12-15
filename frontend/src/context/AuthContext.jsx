@@ -1,8 +1,7 @@
-import { createContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { AuthContext } from "./authContexto";
 import { obterToken, login as loginServico, logout as logoutServico } from "../services/auth";
 import { buscarUsuarioLogado } from "../services/usuarios";
-
-export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
@@ -13,7 +12,8 @@ export function AuthProvider({ children }) {
       if (obterToken()) {
         try {
           setUsuario(await buscarUsuarioLogado());
-        } catch {
+        } catch (erro) {
+          if (erro.response?.status === 401) logoutServico();
           setUsuario(null);
         }
       }

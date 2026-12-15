@@ -1,8 +1,8 @@
 import api from "./api";
 
-export async function listarOcorrencias({ busca, tipo_id, pagina = 1, limite = 10 } = {}) {
+export async function listarOcorrencias({ busca, tipo_id, status_id, municipio_id, pagina = 1, limite = 12 } = {}) {
   const { data } = await api.get("/ocorrencias", {
-    params: { busca, tipo_id, pagina, limite },
+    params: { busca, tipo_id, status_id, municipio_id, pagina, limite },
   });
   return data;
 }
