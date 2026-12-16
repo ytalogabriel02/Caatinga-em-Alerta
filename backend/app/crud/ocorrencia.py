@@ -55,3 +55,22 @@ async def atualizar_ocorrencia(db: AsyncSession, dados: OcorrenciaCreate, ocorre
 async def excluir_ocorrencia(db: AsyncSession, ocorrencia: Ocorrencia) -> None:
     await db.delete(ocorrencia)
     await db.commit()
+
+async def listar_ocorrencias(db: AsyncSession, busca: str | None, tipo_id: int | None, status_id: int | None, municipio_id: int | None, pagina: int, limite: int):
+    consulta = select(Ocorrencia)
+
+    if busca:
+        consulta = consulta.where(Ocorrencia.titulo.ilike(f"%{busca}%"))
+    if tipo_id is not None:
+        consulta = consulta.where(Ocorrencia.tipo_id == tipo_id)
+    if status_id is not None:
+        consulta = consulta.where(Ocorrencia.status_id == status_id)
+    if municipio_id is not None:
+        consulta = consulta.where(Ocorrencia.municipio_id == municipio_id)
+
+    total = await db.scalar(select(func.count()).select_from(consulta.subquery()))
+
+    consulta = consulta.order_by(Ocorrencia.data_registro.desc()).offset((pagina - 1) * limite).limit(limite)
+    itens = (await db.scalars(consulta)).all()
+
+    return (itens, total)

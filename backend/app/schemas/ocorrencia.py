@@ -49,3 +49,10 @@ class OcorrenciaDetalhe(OcorrenciaResponse):
     prioridade: Literal["normal", "alta", "urgente"]
     origem_registro: Literal["cidadao", "monitor", "sistema"]
     anonima: bool = False
+
+class OcorrenciaLista(BaseModel):
+    itens: list[OcorrenciaResponse]
+    total: int
+    pagina: int
+    limite: int
+

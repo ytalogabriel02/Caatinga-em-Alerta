@@ -2,11 +2,13 @@ from fastapi import  APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession 
 from sqlalchemy.exc import IntegrityError
 import uuid
+from fastapi import Query                         
+from app.schemas.ocorrencia import OcorrenciaLista 
 from app.core.database import get_db_connection
 from app.core.security import obter_usuario_atual
 from app.models.usuario import Usuario
 from app.schemas.ocorrencia import OcorrenciaCreate, OcorrenciaDetalhe
-from app.crud.ocorrencia import criar_ocorrencia, buscar_ocorrencia, atualizar_ocorrencia, excluir_ocorrencia
+from app.crud.ocorrencia import criar_ocorrencia, buscar_ocorrencia, atualizar_ocorrencia, excluir_ocorrencia, listar_ocorrencias
 
 router = APIRouter(prefix="/ocorrencias", tags=["Ocorrências"])
 
@@ -49,3 +51,16 @@ async def excluir(ocorrencia_id: uuid.UUID, db: AsyncSession = Depends(get_db_co
     if ocorrencia.usuario_id != usuario.id:
         raise HTTPException(status.HTTP_403_FORBIDDEN, SEM_PERMISSAO)
     return await excluir_ocorrencia(db, ocorrencia)
+
+@router.get("", response_model=OcorrenciaLista)
+async def listar(
+    db: AsyncSession = Depends(get_db_connection), 
+    busca: str | None = None, 
+    tipo_id: int | None = None, 
+    status_id: int | None = None, 
+    municipio_id: int | None = None, 
+    pagina: int = Query(1, ge=1),
+    limite: int = Query(12, ge=1, le=100)
+):
+    itens, total = await listar_ocorrencias(db, busca, tipo_id, status_id, municipio_id, pagina, limite)
+    return {"itens": itens, "total": total, "pagina": pagina, "limite": limite}
