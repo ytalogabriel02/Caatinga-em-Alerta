@@ -33,7 +33,8 @@ Para que o protótipo fosse criado, utilizamos a IA Figma Make, no qual é uma f
 
 **Resultado final:** 
 Não conseguimos acessar as versões antigas do nosso protótipo, por isso, a seguir mostraremos a versão final do nosso projeto.
-![Página de listagem de ocorrências](./prototipo/pagina-inicial.png)
-![Página de login](./prototipo/pagina-listagem-ocorrencias.png)
+![Página inicial](./prototipo/pagina-inicial.png)
+![Página de listagem de ocorrências](./prototipo/pagina-listagem-ocorrencias.png)
+![Página de login](./prototipo/pagina-login.png)
 ![Página de detalhes da ocorrência](./prototipo/pagina-detalhe-ocorrencia.png)
 ![Página de cadastro de denúncia](./prototipo/pagina-cadastro-ocorrencia.png)
