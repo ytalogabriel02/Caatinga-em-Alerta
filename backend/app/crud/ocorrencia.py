@@ -32,7 +32,7 @@ async def criar_ocorrencia(db: AsyncSession, dados: OcorrenciaCreate, usuario: U
     ocorrencia = Ocorrencia (
         **dados.model_dump(),
         codigo=await gerar_codigo(db),
-        status_id=status_inicial.nome,
+        status_id=status_inicial.id,
         usuario_id=usuario.id,
         origem_registro=origem,
     )
@@ -40,3 +40,18 @@ async def criar_ocorrencia(db: AsyncSession, dados: OcorrenciaCreate, usuario: U
     await db.commit()
     await db.refresh(ocorrencia)
     return ocorrencia
+
+async def buscar_ocorrencia(db: AsyncSession, ocorrencia_id: uuid.UUID):
+    return await db.get(Ocorrencia, ocorrencia_id)
+
+async def atualizar_ocorrencia(db: AsyncSession, dados: OcorrenciaCreate, ocorrencia: Ocorrencia):
+    for campo, valor in dados.model_dump().items():
+        setattr(ocorrencia, campo, valor)
+
+    await db.commit()
+    await db.refresh(ocorrencia)
+    return ocorrencia
+
+async def excluir_ocorrencia(db: AsyncSession, ocorrencia: Ocorrencia) -> None:
+    await db.delete(ocorrencia)
+    await db.commit()
