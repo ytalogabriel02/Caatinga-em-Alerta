@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import usuarios, municipios, tipos_ocorrencia, status_ocorrencia
+from app.routers import usuarios, municipios, tipos_ocorrencia, status_ocorrencia, ocorrencias
 
 app = FastAPI(title="Caatinga em Alerta")
 
@@ -21,3 +21,4 @@ from app.routers import trilhas_aprendizagem, conteudos_educativos, ocorrencia_f
 app.include_router(trilhas_aprendizagem.router)
 app.include_router(conteudos_educativos.router)
 app.include_router(ocorrencia_fotos.router)
+app.include_router(ocorrencias.router)
