@@ -1,6 +1,8 @@
 # Checklist de testes · Caatinga em Alerta
 
-Como usar: com a API ligada (`uv run fastapi dev app/main.py`), abra `http://127.0.0.1:8000/docs` e execute cada linha com **Try it out > Execute**. Marque `[x]` no que passou e anote o problema no que falhou.
+> **Atalho:** a maior parte deste checklist roda sozinha. Com a API ligada, na pasta `backend`, rode `uv run python -m scripts.testar_api`. O script executa as seções 1 a 4, mostra o que passou ou falhou e salva o relatório em `docs/resultado-testes.md`. A seção 4 é pulada enquanto a rota `POST /ocorrencias` não existir. As seções 5 e 6 (ocorrências e telas) continuam manuais.
+
+Como usar manualmente: com a API ligada (`uv run fastapi dev app/main.py`), abra `http://127.0.0.1:8000/docs` e execute cada linha com **Try it out > Execute**. Marque `[x]` no que passou e anote o problema no que falhou.
 
 Antes de começar: `create_tables`, `seed` e `seed_educacao` já executados.
 
