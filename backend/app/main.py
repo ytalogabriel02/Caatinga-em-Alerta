@@ -17,3 +17,7 @@ app.include_router(usuarios.router)
 app.include_router(municipios.router)
 app.include_router(tipos_ocorrencia.router)
 app.include_router(status_ocorrencia.router)
+from app.routers import trilhas_aprendizagem, conteudos_educativos, ocorrencia_fotos
+app.include_router(trilhas_aprendizagem.router)
+app.include_router(conteudos_educativos.router)
+app.include_router(ocorrencia_fotos.router)
