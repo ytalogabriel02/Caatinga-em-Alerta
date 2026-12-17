@@ -56,3 +56,9 @@ class OcorrenciaLista(BaseModel):
     pagina: int
     limite: int
 
+
+class OcorrenciaResumo(BaseModel):
+    total: int
+    em_validacao: int
+    confirmadas: int
+    encaminhadas: int

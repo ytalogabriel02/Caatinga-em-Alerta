@@ -3,17 +3,22 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 import uuid
 from fastapi import Query                         
-from app.schemas.ocorrencia import OcorrenciaLista 
+from app.schemas.ocorrencia import OcorrenciaLista, OcorrenciaResumo
 from app.core.database import get_db_connection
 from app.core.security import obter_usuario_atual
 from app.models.usuario import Usuario
 from app.schemas.ocorrencia import OcorrenciaCreate, OcorrenciaDetalhe
-from app.crud.ocorrencia import criar_ocorrencia, buscar_ocorrencia, atualizar_ocorrencia, excluir_ocorrencia, listar_ocorrencias
+from app.crud.ocorrencia import criar_ocorrencia, buscar_ocorrencia, atualizar_ocorrencia, excluir_ocorrencia, listar_ocorrencias, resumo_ocorrencias
 
 router = APIRouter(prefix="/ocorrencias", tags=["Ocorrências"])
 
 NAO_ENCONTRADA = "Ocorrência não encontrada"
 SEM_PERMISSAO = "Só quem registrou a ocorrência pode alterá-la"
+
+# precisa ficar ANTES do /{ocorrencia_id}, senão "resumo" é lido como id
+@router.get("/resumo", response_model=OcorrenciaResumo)
+async def resumo(db: AsyncSession = Depends(get_db_connection)):
+    return await resumo_ocorrencias(db)
 
 @router.get("/{ocorrencia_id}", response_model=OcorrenciaDetalhe)
 async def buscar(ocorrencia_id: uuid.UUID, db: AsyncSession = Depends(get_db_connection)):

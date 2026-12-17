@@ -74,3 +74,22 @@ async def listar_ocorrencias(db: AsyncSession, busca: str | None, tipo_id: int |
     itens = (await db.scalars(consulta)).all()
 
     return (itens, total)
+
+# conta as ocorrências que estão numa etapa (ordem_etapa do status)
+async def contar_por_etapa(db: AsyncSession, etapa: int) -> int:
+    # o join liga a ocorrência à tabela de status, para filtrar pela etapa
+    consulta = select(func.count()).select_from(Ocorrencia).join(Ocorrencia.status).where(StatusOcorrencia.ordem_etapa == etapa)
+    return await db.scalar(consulta)
+
+
+# os 4 números dos cards: total, em validação (2), confirmadas (3) e encaminhadas (4)
+async def resumo_ocorrencias(db: AsyncSession) -> dict:
+    total = await db.scalar(select(func.count()).select_from(Ocorrencia))
+    return {
+        "total": total,
+        "em_validacao": await contar_por_etapa(db, 2),
+        "confirmadas": await contar_por_etapa(db, 3),
+        "encaminhadas": await contar_por_etapa(db, 4),
+    }
+
+
