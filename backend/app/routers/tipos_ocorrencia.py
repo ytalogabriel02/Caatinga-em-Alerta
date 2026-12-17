@@ -39,6 +39,8 @@ async def buscar(item_id: int, db: AsyncSession = Depends(get_db_connection)):
 
 @router.post("", response_model=TipoOcorrenciaResponse, status_code=201, dependencies=PROTEGIDA)
 async def cadastrar(dados: TipoOcorrenciaCreate, db: AsyncSession = Depends(get_db_connection)):
+    if await crud.existe_com_nome(db, dados.nome):
+        raise HTTPException(status.HTTP_409_CONFLICT, CONFLITO)
     try:
         return await crud.criar(db, dados)
     except IntegrityError:
@@ -51,6 +53,8 @@ async def editar(item_id: int, dados: TipoOcorrenciaCreate, db: AsyncSession = D
     item = await crud.buscar_por_id(db, item_id)
     if item is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, NAO_ENCONTRADO)
+    if await crud.existe_com_nome(db, dados.nome, ignorar_id=item_id):
+        raise HTTPException(status.HTTP_409_CONFLICT, CONFLITO)
     try:
         return await crud.atualizar(db, item, dados)
     except IntegrityError:

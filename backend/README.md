@@ -43,6 +43,7 @@ Esse comando cria a pasta `.venv` e instala tudo o que está no `pyproject.toml`
 - `passlib[bcrypt]`: hash de senha (a senha passa por SHA-256 antes do bcrypt)
 - `pyjwt`: geração e validação do token JWT
 - `python-dotenv`: leitura do arquivo `.env`
+- `python-multipart`: necessário para o login por formulário (`/usuarios/login`)
 
 ### 3. Criar o banco de dados
 
@@ -89,8 +90,16 @@ uv run python -m scripts.create_tables
 ```
 
 O comando pode ser executado mais de uma vez. Ele só cria as tabelas que ainda não existem.
+### 6. Popular o banco com dados iniciais (seed)
 
-### 6. Iniciar a API
+```powershell
+uv run python -m scripts.seed
+uv run python -m scripts.seed_educacao
+```
+
+O primeiro cadastra os tipos de ocorrência, os status e os municípios do Alto Oeste Potiguar. O segundo cadastra as trilhas e os conteúdos educativos. Pode ser executado mais de uma vez, pois não duplica registros.
+
+### 7. Iniciar a API
 
 ```powershell
 uv run fastapi dev app/main.py
@@ -101,10 +110,11 @@ uv run fastapi dev app/main.py
 
 ## Autenticação
 
-- O cadastro e o login de usuário são abertos.
-- O login devolve um token JWT.
-- As rotas de cadastrar, editar e excluir exigem o token. Sem token, a API responde `401`.
-- No `/docs`, use o botão **Authorize** para informar o login e testar as rotas protegidas.
+- O cadastro (`POST /usuarios`) e o login (`POST /usuarios/login`) são abertos.
+- O login usa **formulário** (campos `username`, que é o e-mail, e `password`), não JSON, e devolve um token JWT.
+- As rotas de consulta (`GET`) são públicas. As de cadastrar, editar e excluir exigem o token. Sem token, a API responde `401`.
+- No `/docs`, use o botão **Authorize** para informar e-mail e senha e testar as rotas protegidas.
+- O contrato completo das rotas está em `docs/contrato-api.md`.
 
 ## Estrutura do projeto
 
@@ -120,7 +130,9 @@ backend/
 │   ├── crud/            # funções que acessam o banco
 │   └── routers/         # rotas, uma por entidade
 ├── scripts/
-│   └── create_tables.py # cria as tabelas no PostgreSQL
+│   ├── create_tables.py # cria as tabelas no PostgreSQL
+│   ├── seed.py          # tipos, status e municípios
+│   └── seed_educacao.py # trilhas e conteúdos educativos
 ├── .env                 # variáveis de ambiente (não vai para o Git)
 ├── pyproject.toml
 └── README.md
@@ -137,3 +149,4 @@ backend/
 | `ModuleNotFoundError: app` | O comando não foi executado dentro da pasta `backend/` |
 | `Expected a Python module at: src\backend\__init__.py` | Remover a seção `[build-system]` do `pyproject.toml` |
 | `psql` não é reconhecido | Usar o caminho completo do `psql.exe` ou criar o banco pelo pgAdmin |
+| `ImportError: DLL load failed while importing _ctypes` (política de Controle de Aplicativo) | O Windows está bloqueando o Python por causa do Controle de Aplicativo Inteligente. Desative em Segurança do Windows > Controle de aplicativos e navegador, depois apague a pasta `.venv` e rode `uv sync` de novo |
