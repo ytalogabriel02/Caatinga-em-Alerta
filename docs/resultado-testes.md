@@ -1,6 +1,6 @@
 # Resultado dos testes automáticos
 
-Executado em 16/12/2026 18:38. Total: 35 passaram, 0 falharam, 6 puladas.
+Executado em 17/12/2026 07:36. Total: 56 passaram, 0 falharam, 0 puladas.
 
 
 ## 1. Usuários e login
@@ -57,9 +57,29 @@ Executado em 16/12/2026 18:38. Total: 35 passaram, 0 falharam, 6 puladas.
 
 | # | Teste | Esperado | Obtido | Resultado |
 |---|---|---|---|---|
-| F1 | Listar fotos | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
-| F2 | Listar fotos de ocorrência inexistente | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
-| F3 | Adicionar foto sem token | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
-| F4 | Adicionar foto como dono | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
-| F5 | Adicionar foto como outro usuário | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
-| F6 | Excluir foto | - | pulado: rota POST /ocorrencias ainda não existe na API | pulado |
+| F1 | Listar fotos | 200 | 200 | passou |
+| F2 | Listar fotos de ocorrência inexistente | 404 | 404 | passou |
+| F3 | Adicionar foto sem token | 401 | 401 | passou |
+| F4 | Adicionar foto como dono | 201 | 201 | passou |
+| F5 | Adicionar foto como outro usuário | 403 | 403 | passou |
+| F6 | Excluir foto como dono | 204 | 204 | passou |
+
+## 5. Ocorrências (cadastro, detalhe, listagem, resumo)
+
+| # | Teste | Esperado | Obtido | Resultado |
+|---|---|---|---|---|
+| O1 | Cadastrar ocorrência | 201 | 201 | passou |
+| O1b | Código gerado (CA-AAAA-...) | começa com CA- | CA- | passou |
+| O2 | Cadastrar sem token | 401 | 401 | passou |
+| O3 | Detalhe da ocorrência | 200 | 200 | passou |
+| O4 | Detalhe de ocorrência inexistente | 404 | 404 | passou |
+| O5 | Listagem pública | 200 | 200 | passou |
+| O5b | Listagem traz itens, total, pagina e limite | chaves presentes | ok | passou |
+| O6 | Filtro por tipo | 200 | 200 | passou |
+| O7 | Busca por texto acha a ocorrência de teste | total >= 1 | 2 | passou |
+| O8 | Paginação (limite=1 devolve no máximo 1 item) | <= 1 | 1 | passou |
+| O8b | Página 0 é recusada | 422 | 422 | passou |
+| O9 | Resumo para os cards | 200 | 200 | passou |
+| O9b | Resumo tem total, em_validacao, confirmadas e encaminhadas | chaves presentes | ok | passou |
+| O10 | Editar ocorrência de outro usuário | 403 | 403 | passou |
+| O11 | Excluir como dono | 204 | 204 | passou |
