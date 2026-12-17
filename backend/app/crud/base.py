@@ -6,7 +6,7 @@ Cada entidade usa assim:  crud = CRUDBase(Municipio)
 from typing import Generic, TypeVar
 
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 Modelo = TypeVar("Modelo")
@@ -23,6 +23,13 @@ class CRUDBase(Generic[Modelo]):
 
     async def buscar_por_id(self, db: AsyncSession, item_id):
         return await db.get(self.modelo, item_id)
+
+    async def existe_com_nome(self, db: AsyncSession, nome: str, ignorar_id=None) -> bool:
+        """Diz se já existe outro registro com o mesmo nome (sem diferenciar maiúsculas)."""
+        consulta = select(self.modelo.id).where(func.lower(self.modelo.nome) == nome.strip().lower())
+        if ignorar_id is not None:
+            consulta = consulta.where(self.modelo.id != ignorar_id)
+        return (await db.execute(consulta.limit(1))).first() is not None
 
     async def criar(self, db: AsyncSession, dados: BaseModel):
         item = self.modelo(**dados.model_dump())

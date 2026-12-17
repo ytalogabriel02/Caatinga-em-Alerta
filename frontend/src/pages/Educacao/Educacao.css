@@ -1,0 +1,85 @@
+.educacao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--espaco-xl) var(--espaco-lg);
+}
+
+.educacao-topo {
+  margin-bottom: var(--espaco-lg);
+}
+
+.educacao-topo h1 {
+  margin-bottom: var(--espaco-sm);
+}
+
+.educacao-topo p {
+  color: var(--cor-texto-claro);
+  max-width: 40em;
+}
+
+.educacao-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-lg);
+}
+
+.educacao-filtro button {
+  border: 1px solid var(--cor-primaria);
+  background: var(--cor-branco);
+  color: var(--cor-primaria);
+  border-radius: var(--raio-pill);
+  padding: var(--espaco-sm) var(--espaco-md);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.educacao-filtro button.ativo {
+  background: var(--cor-primaria);
+  color: var(--cor-texto-sobre-escuro);
+}
+
+.educacao-trilha {
+  margin-bottom: var(--espaco-xl);
+}
+
+.educacao-trilha h2 {
+  margin-bottom: var(--espaco-md);
+}
+
+.educacao-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espaco-md);
+}
+
+.educacao-card {
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  padding: var(--espaco-md);
+}
+
+.educacao-card h3 {
+  margin: var(--espaco-sm) 0;
+}
+
+.educacao-tag {
+  display: inline-block;
+  background: var(--cor-aviso);
+  color: var(--cor-branco);
+  border-radius: var(--raio-pill);
+  padding: 2px var(--espaco-md);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.educacao-aviso,
+.educacao-vazio {
+  background: var(--cor-branco);
+  border-left: 4px solid var(--cor-aviso);
+  padding: var(--espaco-md);
+  margin-bottom: var(--espaco-md);
+  color: var(--cor-texto-claro);
+}
