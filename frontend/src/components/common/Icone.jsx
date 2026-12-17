@@ -17,6 +17,9 @@ const CAMINHOS = {
   mais: "M12 5v14M5 12h14",
   menos: "M5 12h14",
   fechar: "M18 6L6 18M6 6l12 12",
+  busca: "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3",
+  filtro: "M4 6h16M7 12h10M10 18h4",
+  check: "M20 6L9 17l-5-5",
 };
 
 export default function Icone({ nome, tamanho = 18 }) {
