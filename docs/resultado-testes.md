@@ -1,6 +1,6 @@
 # Resultado dos testes automáticos
 
-Executado em 17/12/2026 07:26. Total: 56 passaram, 0 falharam, 0 puladas.
+Executado em 17/12/2026 07:36. Total: 56 passaram, 0 falharam, 0 puladas.
 
 
 ## 1. Usuários e login
@@ -76,7 +76,7 @@ Executado em 17/12/2026 07:26. Total: 56 passaram, 0 falharam, 0 puladas.
 | O5 | Listagem pública | 200 | 200 | passou |
 | O5b | Listagem traz itens, total, pagina e limite | chaves presentes | ok | passou |
 | O6 | Filtro por tipo | 200 | 200 | passou |
-| O7 | Busca por texto acha a ocorrência de teste | total >= 1 | 3 | passou |
+| O7 | Busca por texto acha a ocorrência de teste | total >= 1 | 2 | passou |
 | O8 | Paginação (limite=1 devolve no máximo 1 item) | <= 1 | 1 | passou |
 | O8b | Página 0 é recusada | 422 | 422 | passou |
 | O9 | Resumo para os cards | 200 | 200 | passou |
