@@ -21,6 +21,50 @@ ul {
 }
 
 h1, h2, h3 {
+  font-weight: 400;
   font-family: var(--fonte-titulo);
   color: var(--cor-primaria);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* contorno visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-aviso);
+  outline-offset: 2px;
+}
+
+/* faz o rodapé ficar embaixo mesmo quando a página tem pouco conteúdo */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-aviso);
+  outline-offset: 2px;
+}
+
+/* rodapé embaixo mesmo com pouco conteúdo */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }

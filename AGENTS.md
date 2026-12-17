@@ -111,7 +111,7 @@ Esta seção envelhece rápido: confira no código e atualize ao concluir um ite
 
 **Falta no backend:** trilhas, conteúdos e fotos estão no PR 9, ainda sem merge. Na `main`, os demais arquivos em `routers/` estão vazios, inclusive `ocorrencias.py`. A branch `feat/joao-ocorrencias` tem schema e parte do crud de ocorrências, ainda sem router nem merge; parta dela em vez de recomeçar.
 
-**Pronto no frontend:** rotas, autenticação, serviços, `Layout`, `Header`, `Footer`, `ProtectedRoute` e tokens de CSS.
+**Pronto no frontend:** rotas, autenticação, serviços, `Layout`, `Header`, `Footer`, `Logo`, `ProtectedRoute`, tokens de CSS e as classes `.container` e `.botao` em `componentes.css`.
 
 **Falta no frontend:** todas as páginas são provisórias (só o título). Estão vazios os três `Passo*.jsx` do registro, `Button`, `Card`, `Input`, `Loading` e `components/ocorrencias/`.
 
@@ -120,7 +120,7 @@ Esta seção envelhece rápido: confira no código e atualize ao concluir um ite
 **Problemas conhecidos:**
 
 - O CORS em `main.py` só libera a porta 5500. Falta `http://localhost:5173` (Vite); sem isso o navegador bloqueia as chamadas.
-- `src/index.css` é sobra do template do Vite e não é mais importado; não volte a usá-lo. As fontes Playfair Display e Inter ainda não são carregadas.
+- `src/index.css` é sobra do template do Vite e não é mais importado; não volte a usá-lo.
 - O id de `conteudos_educativos` é UUID no diagrama e inteiro no contrato e no PR 9 (aberto); usar inteiro.
 - Cadastro com `municipio_id` inexistente responde 400, código que não consta no contrato.
 - Os municípios do seed foram listados de memória: conferir com o IBGE.

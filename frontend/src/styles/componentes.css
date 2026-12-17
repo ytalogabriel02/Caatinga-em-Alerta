@@ -1,0 +1,154 @@
+/* Centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 0 var(--espaco-md);
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-sm);
+  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.botao-contorno {
+  border-color: var(--cor-primaria);
+  background: transparent;
+  color: var(--cor-primaria);
+}
+
+.botao-contorno:hover {
+  background: var(--cor-primaria);
+  color: var(--cor-texto-sobre-escuro);
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-primaria);
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.logo-texto strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.logo-claro {
+  color: var(--cor-branco);
+}
+
+.logo-claro .logo-texto span {
+  color: var(--cor-dourado);
+}
+
+/* Botão principal (terracota) */
+.botao-destaque {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-sobre-escuro);
+}
+
+.botao-destaque:hover {
+  background: var(--cor-destaque-hover);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Formulários */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.campo input,
+.campo select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  background: var(--cor-branco);
+  font: inherit;
+  color: var(--cor-texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--cor-primaria);
+}
+
+.campo-dica {
+  font-size: 0.8rem;
+  color: var(--cor-texto-claro);
+}
+
+.mensagem-erro {
+  padding: 10px 12px;
+  border-radius: var(--raio-padrao);
+  background: #fbeae6;
+  color: var(--cor-perigo);
+  font-size: 0.9rem;
+}
+
+/* Cartão central das telas de login e cadastro */
+.cartao-form {
+  width: 100%;
+  max-width: 440px;
+  margin: var(--espaco-xl) auto;
+  padding: var(--espaco-lg);
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+}
+
+.cartao-form h1 {
+  margin-bottom: var(--espaco-sm);
+}
+
+.cartao-form .subtitulo {
+  margin-bottom: var(--espaco-lg);
+  color: var(--cor-texto-claro);
+}
+
+.cartao-form .rodape-form {
+  margin-top: var(--espaco-md);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.cartao-form .rodape-form a {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+

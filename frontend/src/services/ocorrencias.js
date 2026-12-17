@@ -26,3 +26,10 @@ export async function editarOcorrencia(id, dados) {
 export async function excluirOcorrencia(id) {
   return (await api.delete(`/ocorrencias/${id}`)).data;
 }
+
+export async function listarFotos(id) {
+  return (await api.get(`/ocorrencias/${id}/fotos`)).data;
+}
+export async function adicionarFoto(ocorrenciaId, url_imagem, ordem = 1) {
+  return (await api.post(`/ocorrencias/${ocorrenciaId}/fotos`, { url_imagem, ordem })).data;
+}
