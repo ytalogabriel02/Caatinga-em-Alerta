@@ -197,6 +197,51 @@ def main():
         if foto_id:
             checar("F6", "Excluir foto como dono", 204, c.delete(f"/fotos/{foto_id}", headers=h).status_code)
 
+    # ------------------------------------------------------------------ 5. Ocorrências
+    secao("5. Ocorrências (cadastro, detalhe, listagem, resumo)")
+    r = c.post("/ocorrencias", json=ocorr, headers=h)
+    if r.status_code != 201:
+        for id_, d in [("O1", "Cadastrar ocorrência"), ("O2", "Cadastrar sem token"), ("O3", "Detalhe"),
+                       ("O4", "Detalhe inexistente"), ("O5", "Listagem"), ("O6", "Filtro por tipo"),
+                       ("O7", "Busca por texto"), ("O8", "Paginação"), ("O9", "Resumo"),
+                       ("O10", "Editar como outro usuário"), ("O11", "Excluir como dono")]:
+            pular(id_, d, f"POST /ocorrencias devolveu {r.status_code}")
+    else:
+        dados = corpo(r)
+        oc2 = dados["id"]
+        checar("O1", "Cadastrar ocorrência", 201, r.status_code)
+        checar("O1b", "Código gerado (CA-AAAA-...)", "começa com CA-", str(dados.get("codigo"))[:3],
+               ok=str(dados.get("codigo", "")).startswith("CA-"))
+        checar("O2", "Cadastrar sem token", 401, c.post("/ocorrencias", json=ocorr).status_code)
+        checar("O3", "Detalhe da ocorrência", 200, c.get(f"/ocorrencias/{oc2}").status_code)
+        checar("O4", "Detalhe de ocorrência inexistente", 404, c.get(f"/ocorrencias/{uuid.uuid4()}").status_code)
+        lista = c.get("/ocorrencias")
+        corpo_lista = corpo(lista) or {}
+        checar("O5", "Listagem pública", 200, lista.status_code)
+        checar("O5b", "Listagem traz itens, total, pagina e limite", "chaves presentes",
+               "ok" if {"itens", "total", "pagina", "limite"} <= set(corpo_lista) else "faltou chave",
+               ok={"itens", "total", "pagina", "limite"} <= set(corpo_lista))
+        f = c.get("/ocorrencias", params={"tipo_id": tipo_id})
+        checar("O6", "Filtro por tipo", 200, f.status_code)
+        b = c.get("/ocorrencias", params={"busca": "Ocorrencia de teste"})
+        checar("O7", "Busca por texto acha a ocorrência de teste", "total >= 1",
+               (corpo(b) or {}).get("total"), ok=((corpo(b) or {}).get("total") or 0) >= 1)
+        p = c.get("/ocorrencias", params={"pagina": 1, "limite": 1})
+        checar("O8", "Paginação (limite=1 devolve no máximo 1 item)", "<= 1",
+               len((corpo(p) or {}).get("itens", [])), ok=len((corpo(p) or {}).get("itens", [])) <= 1)
+        checar("O8b", "Página 0 é recusada", 422, c.get("/ocorrencias", params={"pagina": 0}).status_code)
+        res = c.get("/ocorrencias/resumo")
+        checar("O9", "Resumo para os cards", 200, res.status_code)
+        checar("O9b", "Resumo tem total, em_validacao, confirmadas e encaminhadas", "chaves presentes",
+               "ok" if {"total", "em_validacao", "confirmadas", "encaminhadas"} <= set(corpo(res) or {}) else "faltou chave",
+               ok={"total", "em_validacao", "confirmadas", "encaminhadas"} <= set(corpo(res) or {}))
+        outro2 = f"terceiro.{carimbo}@email.com"
+        c.post("/usuarios", json={"nome_completo": "Terceiro Usuario", "email": outro2, "senha": senha})
+        _, token3 = fazer_login(c, outro2, senha)
+        checar("O10", "Editar ocorrência de outro usuário", 403,
+               c.put(f"/ocorrencias/{oc2}", json=ocorr, headers=cabecalho(token3)).status_code)
+        checar("O11", "Excluir como dono", 204, c.delete(f"/ocorrencias/{oc2}", headers=h).status_code)
+
     finalizar()
 
 
