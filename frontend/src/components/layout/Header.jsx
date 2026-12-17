@@ -1,23 +1,28 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import Logo from "../common/Logo";
+import Icone from "../common/Icone";
 import "./Header.css";
 
 const LINKS = [
-  { para: "/ocorrencias", texto: "Ocorrências" },
-  { para: "/mapa", texto: "Mapa interativo" },
-  { para: "/educacao", texto: "Educação" },
-  { para: "/registrar", texto: "Nova ocorrência" },
-  { para: "/perfil", texto: "Meu perfil" },
+  { para: "/", texto: "Início", fim: true },
+  { para: "/mapa", texto: "Mapa interativo", icone: "mapa" },
+  { para: "/ocorrencias", texto: "Ocorrências", icone: "pino" },
+  { para: "/educacao", texto: "Educação", icone: "livro" },
 ];
 
 export default function Header() {
   const { usuario, logado, logout } = useAuth();
+  const [aberto, setAberto] = useState(false); // menu do celular
+
+  const fechar = () => setAberto(false);
 
   return (
     <header>
       <div className="container cabecalho-topo">
         <Logo />
+
         <div className="cabecalho-conta">
           {logado ? (
             <>
@@ -28,25 +33,39 @@ export default function Header() {
             </>
           ) : (
             <Link to="/login" className="botao botao-contorno">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M5 21v-1a7 7 0 0 1 14 0v1" />
-              </svg>
-              Entrar
+              <Icone nome="usuario" tamanho={16} /> Entrar
             </Link>
           )}
+
+          <Link to="/registrar" className="botao botao-destaque cabecalho-denuncia">
+            <Icone nome="pino" tamanho={16} /> Fazer denúncia
+          </Link>
+
+          <button
+            type="button"
+            className="cabecalho-menu-botao"
+            onClick={() => setAberto(!aberto)}
+            aria-expanded={aberto}
+            aria-label="Abrir menu"
+          >
+            <Icone nome={aberto ? "fechar" : "menu"} tamanho={24} />
+          </button>
         </div>
       </div>
 
-      <nav className="menu" aria-label="Menu principal">
+      <nav className={aberto ? "menu aberto" : "menu"} aria-label="Menu principal">
         <div className="container menu-links">
-          {/* "end" evita que Início fique ativo em todas as páginas */}
-          <NavLink to="/" end>Início</NavLink>
           {LINKS.map((link) => (
-            <NavLink key={link.para} to={link.para}>
+            <NavLink key={link.para} to={link.para} end={link.fim} onClick={fechar}>
+              {link.icone && <Icone nome={link.icone} tamanho={15} />}
               {link.texto}
             </NavLink>
           ))}
+          {logado && (
+            <NavLink to="/perfil" onClick={fechar}>
+              <Icone nome="usuario" tamanho={15} /> Meu perfil
+            </NavLink>
+          )}
         </div>
       </nav>
     </header>
