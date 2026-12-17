@@ -3,28 +3,51 @@ import {
   listarConteudosEducativos,
   listarTrilhasAprendizagem,
 } from "../../services/conteudosEducativos";
+import Icone from "../../components/common/Icone";
 import { rotuloCategoria } from "./categorias";
+import biomaImg from "../../assets/imagens/bioma-pedras.jpg";
+import cercaImg from "../../assets/imagens/cacto-cerca.jpg";
+import verdeImg from "../../assets/imagens/cacto-verde.jpg";
 import "./Educacao.css";
+
+// Fotos do projeto (src/assets/imagens). Os cartões usam as fotos em rodízio.
+const FOTOS = [
+  { src: cercaImg, alt: "Cacto em área de Caatinga seca, com vegetação rala ao fundo" },
+  { src: biomaImg, alt: "Cactos e vegetação da Caatinga ao entardecer, sobre rocha" },
+  { src: verdeImg, alt: "Cacto verde em meio à vegetação da Caatinga" },
+];
+
+// Tempo de leitura estimado: cerca de 200 palavras por minuto, no mínimo 1 minuto.
+function minutosDeLeitura(texto) {
+  const palavras = texto.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(palavras / 200));
+}
 
 export default function Educacao() {
   const [trilhas, setTrilhas] = useState([]);
   const [conteudos, setConteudos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
-  const [trilhaAtiva, setTrilhaAtiva] = useState(null); // null = mostra todas
+  const [categoriaAtiva, setCategoriaAtiva] = useState(null); // null = todas
+  const [abertoId, setAbertoId] = useState(null); // cartão com o texto completo
 
   useEffect(() => {
     Promise.all([listarTrilhasAprendizagem(), listarConteudosEducativos()])
       .then(([listaTrilhas, listaConteudos]) => {
-        // Mostra as trilhas na ordem definida por ordem_exibicao.
-        setTrilhas([...listaTrilhas].sort((a, b) => a.ordem_exibicao - b.ordem_exibicao));
+        setTrilhas(listaTrilhas);
         setConteudos(listaConteudos);
       })
       .catch(() => setErro(true))
       .finally(() => setCarregando(false));
   }, []);
 
-  const trilhasVisiveis = trilhas.filter((t) => trilhaAtiva === null || t.id === trilhaAtiva);
+  // Ordem: primeiro pela ordem da trilha, depois pelo id do conteúdo.
+  const ordemTrilha = Object.fromEntries(trilhas.map((t) => [t.id, t.ordem_exibicao]));
+  const ordenados = [...conteudos].sort(
+    (a, b) => (ordemTrilha[a.trilha_id] ?? 0) - (ordemTrilha[b.trilha_id] ?? 0) || a.id - b.id,
+  );
+  const categorias = [...new Set(ordenados.map((c) => c.categoria))];
+  const visiveis = ordenados.filter((c) => categoriaAtiva === null || c.categoria === categoriaAtiva);
 
   return (
     <div className="educacao">
@@ -45,47 +68,62 @@ export default function Educacao() {
         </p>
       )}
 
-      {!carregando && !erro && trilhas.length > 0 && (
-        <nav className="educacao-filtro" aria-label="Filtrar por trilha">
-          <button
-            className={trilhaAtiva === null ? "ativo" : ""}
-            onClick={() => setTrilhaAtiva(null)}
-          >
-            Todas
-          </button>
-          {trilhas.map((t) => (
-            <button
-              key={t.id}
-              className={trilhaAtiva === t.id ? "ativo" : ""}
-              onClick={() => setTrilhaAtiva(t.id)}
-            >
-              {t.titulo}
-            </button>
-          ))}
-        </nav>
-      )}
+      {!carregando && !erro && (
+        <>
+          <div className="educacao-barra">
+            <h2>Conteúdos em destaque</h2>
+            <nav className="educacao-filtro" aria-label="Filtrar por categoria">
+              <button
+                className={categoriaAtiva === null ? "ativo" : ""}
+                onClick={() => setCategoriaAtiva(null)}
+              >
+                Todos
+              </button>
+              {categorias.map((cat) => (
+                <button
+                  key={cat}
+                  className={categoriaAtiva === cat ? "ativo" : ""}
+                  onClick={() => setCategoriaAtiva(cat)}
+                >
+                  {rotuloCategoria(cat)}
+                </button>
+              ))}
+            </nav>
+          </div>
 
-      {trilhasVisiveis.map((trilha) => {
-        const itens = conteudos.filter((c) => c.trilha_id === trilha.id);
-        return (
-          <section className="educacao-trilha" key={trilha.id}>
-            <h2>{trilha.titulo}</h2>
-            {itens.length === 0 ? (
-              <p className="educacao-vazio">Ainda não há conteúdos nesta trilha.</p>
-            ) : (
-              <div className="educacao-cards">
-                {itens.map((c) => (
+          {visiveis.length === 0 ? (
+            <p className="educacao-vazio">Ainda não há conteúdos nesta categoria.</p>
+          ) : (
+            <div className="educacao-cards">
+              {visiveis.map((c, i) => {
+                const foto = FOTOS[i % FOTOS.length];
+                const aberto = abertoId === c.id;
+                return (
                   <article className="educacao-card" key={c.id}>
-                    <span className="educacao-tag">{rotuloCategoria(c.categoria)}</span>
-                    <h3>{c.titulo}</h3>
-                    <p>{c.corpo}</p>
+                    <div className="educacao-card-foto">
+                      <img src={foto.src} alt={foto.alt} loading="lazy" />
+                      <span className="educacao-tag">{rotuloCategoria(c.categoria)}</span>
+                    </div>
+                    <div className="educacao-card-corpo">
+                      <span className="educacao-meta">Leitura · {minutosDeLeitura(c.corpo)} min</span>
+                      <h3>{c.titulo}</h3>
+                      <p className={aberto ? "" : "educacao-resumo"}>{c.corpo}</p>
+                      <button
+                        className="educacao-ler"
+                        onClick={() => setAbertoId(aberto ? null : c.id)}
+                        aria-expanded={aberto}
+                      >
+                        {aberto ? "Mostrar menos" : "Ler conteúdo"}
+                        <Icone nome="seta-direita" tamanho={16} />
+                      </button>
+                    </div>
                   </article>
-                ))}
-              </div>
-            )}
-          </section>
-        );
-      })}
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
