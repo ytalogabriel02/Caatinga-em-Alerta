@@ -1,0 +1,94 @@
+.detalhe { padding: 32px 0 90px; }
+.det-aviso { padding: 80px var(--espaco-md); text-align: center; color: var(--cor-texto-claro); }
+
+.det-eyebrow { display: block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cor-destaque); }
+
+/* ---------- topo ---------- */
+.det-trilha { display: flex; align-items: center; gap: var(--espaco-sm); font-size: 0.65rem; color: var(--cor-texto-claro); }
+.det-trilha a, .det-voltar { display: inline-flex; align-items: center; gap: 6px; }
+.det-trilha a:hover, .det-voltar:hover { color: var(--cor-primaria); }
+.det-voltar { margin-top: var(--espaco-md); font-size: 0.8rem; color: var(--cor-destaque); }
+
+.det-tags { display: flex; align-items: center; gap: var(--espaco-md); margin-top: var(--espaco-lg); }
+.det-tipo { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; color: var(--cor-branco); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.tipo-queimada { background: var(--cor-destaque); }
+.tipo-desmatamento { background: var(--cor-aviso); }
+.det-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #a8742a; }
+.det-status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.det-meta { margin-top: var(--espaco-sm); font-size: 0.62rem; color: #a8a597; }
+.det-meta i { margin: 0 6px; font-style: normal; }
+
+.det-titulo-linha { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--espaco-lg); margin: var(--espaco-md) 0 var(--espaco-lg); }
+.det-titulo-linha h1 { max-width: 14em; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.08; }
+.det-local { display: flex; align-items: center; gap: 6px; margin-top: var(--espaco-md); font-size: 0.7rem; color: var(--cor-texto-claro); }
+
+.det-acoes { display: flex; gap: var(--espaco-md); flex: none; }
+.det-botao-contorno { display: inline-flex; align-items: center; gap: var(--espaco-sm); padding: 0 18px; height: 40px; border: 1px solid var(--cor-borda); background: var(--cor-branco); font-size: 0.7rem; font-weight: 700; color: var(--cor-primaria); }
+.det-botao-nova { height: 40px; padding: 0 20px; border-radius: 0; font-size: 0.7rem; }
+
+/* ---------- grade ---------- */
+.det-grade { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.det-principal, .det-lateral { display: flex; flex-direction: column; gap: 20px; }
+
+.det-cartao { padding: 28px 30px; background: var(--cor-branco); border: 1px solid var(--cor-borda); }
+.det-cartao h2 { margin: var(--espaco-sm) 0 var(--espaco-md); font-size: 1.8rem; }
+
+/* foto */
+.det-foto { position: relative; background: var(--cor-branco); border: 1px solid var(--cor-borda); }
+.det-foto img, .det-sem-foto { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.det-sem-foto { display: grid; place-items: center; background: linear-gradient(135deg, #124936, #033f2e); color: var(--cor-texto-suave-sobre-escuro); font-size: 0.85rem; }
+.det-foto figcaption { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 0.58rem; color: var(--cor-texto-claro); }
+.det-seta { position: absolute; top: 40%; display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: rgba(250, 248, 243, 0.92); color: var(--cor-primaria); }
+.det-seta-esq { left: 12px; }
+.det-seta-dir { right: 12px; }
+
+/* relato */
+.det-relato { font-size: 0.8rem; line-height: 1.7; color: var(--cor-texto-claro); white-space: pre-line; }
+.det-dados { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-md); margin-top: var(--espaco-lg); padding-top: var(--espaco-lg); border-top: 1px solid var(--cor-borda); }
+.det-dados li { display: flex; gap: 10px; color: var(--cor-primaria); }
+.det-dados b { display: block; font-size: 0.6rem; }
+.det-dados span { font-size: 0.6rem; color: var(--cor-texto-claro); }
+
+/* mapa */
+.det-cartao-mapa { padding: 0; }
+.det-cartao-topo { padding: 28px 30px 8px; }
+.det-mapa { position: relative; height: 270px; overflow: hidden; }
+.det-mapa svg { display: block; width: 100%; height: 100%; }
+.det-coordenadas { position: absolute; bottom: 14px; left: 14px; padding: 6px 10px; background: var(--cor-branco); font-size: 0.58rem; color: var(--cor-primaria); }
+
+/* linha do tempo */
+.det-linha { margin-top: var(--espaco-md); }
+.det-linha li { position: relative; display: flex; gap: 14px; padding-bottom: 26px; }
+.det-linha li::before { content: ""; position: absolute; top: 22px; bottom: 2px; left: 9px; width: 1px; background: var(--cor-borda); }
+.det-linha li:last-child { padding-bottom: 0; }
+.det-linha li:last-child::before { display: none; }
+.det-ponto { display: grid; place-items: center; flex: none; width: 19px; height: 19px; border-radius: 50%; background: #e3e0d6; color: var(--cor-branco); }
+.det-linha .feita .det-ponto { background: var(--cor-sucesso); }
+.det-linha .atual .det-ponto { background: var(--cor-aviso); box-shadow: 0 0 0 4px #f6e6cf; }
+.det-linha b { display: block; font-size: 0.7rem; color: var(--cor-primaria); }
+.det-linha .pendente b { color: var(--cor-texto-claro); }
+.det-linha small { font-size: 0.6rem; color: #a8a597; }
+
+.det-validamos { display: flex; gap: 10px; margin-top: var(--espaco-lg); padding: 14px; background: var(--cor-faixa); color: var(--cor-primaria); }
+.det-validamos b { font-size: 0.65rem; }
+.det-validamos p { margin-top: 2px; font-size: 0.58rem; color: var(--cor-texto-claro); }
+
+/* risco imediato */
+.det-risco { display: flex; gap: 12px; padding: 24px 26px; background: #f3dcd3; color: var(--cor-destaque); }
+.det-risco b { display: block; font-size: 0.8rem; }
+.det-risco p { margin-top: 2px; font-size: 0.58rem; color: var(--cor-texto-claro); }
+.det-risco strong { display: block; margin-top: var(--espaco-md); font-family: var(--fonte-titulo); font-size: 2.2rem; font-weight: 400; }
+
+/* sobre os dados */
+.det-sobre { font-size: 0.65rem; line-height: 1.6; color: var(--cor-texto-claro); }
+.det-metodologia { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--espaco-md); font-size: 0.65rem; font-weight: 700; color: var(--cor-destaque); }
+
+/* ---------- tablet e celular ---------- */
+@media (max-width: 900px) {
+  .det-titulo-linha { flex-direction: column; align-items: flex-start; }
+  .det-grade { grid-template-columns: 1fr; }
+  .det-dados { grid-template-columns: 1fr; }
+  .det-cartao { padding: 22px 20px; }
+  .det-cartao-topo { padding: 22px 20px 8px; }
+}

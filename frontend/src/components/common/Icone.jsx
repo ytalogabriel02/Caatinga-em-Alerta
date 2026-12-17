@@ -20,6 +20,8 @@ const CAMINHOS = {
   busca: "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3",
   filtro: "M4 6h16M7 12h10M10 18h4",
   check: "M20 6L9 17l-5-5",
+  calendario: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+  compartilhar: "M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
 };
 
 export default function Icone({ nome, tamanho = 18 }) {
