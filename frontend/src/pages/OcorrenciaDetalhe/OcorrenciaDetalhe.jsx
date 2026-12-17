@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { buscarOcorrencia, listarFotos } from "../../services/ocorrencias";
 import { formatarDataHora } from "../../utils/formatarData";
 import Icone from "../../components/common/Icone";
+import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 import "./OcorrenciaDetalhe.css";
 
 // Etapas na ordem em que acontecem (as mesmas 5 do banco)
@@ -227,17 +229,27 @@ export default function OcorrenciaDetalhe() {
               </div>
 
               {/* Ilustração do protótipo. O mapa interativo de verdade fica na página Mapa. */}
-              <div className="det-mapa">
-                <svg viewBox="0 0 610 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="610" height="226" fill="#e7e1d1" />
-                  <path d="M95 0C130 40 170 80 215 120S300 200 345 226" stroke="#f5f0e4" strokeWidth="9" fill="none" />
-                  <path d="M385 0C420 50 470 80 530 100S590 130 610 140" stroke="#f5f0e4" strokeWidth="9" fill="none" />
-                  <path d="M0 170C90 165 150 140 230 125S350 100 480 82S580 60 610 45" stroke="#c9bf9f" strokeWidth="5" fill="none" />
-                  <text x="207" y="83" fill="#8a826c" fontSize="11" letterSpacing="1.2">
-                    {o.municipio.nome.toUpperCase()}
-                  </text>
-                  <circle cx="305" cy="105" r="22" fill="#c1543a" stroke="#fff" strokeWidth="3" />
-                </svg>
+                            <div className="det-mapa">
+                <MapContainer
+                  center={[o.latitude, o.longitude]}
+                  zoom={13}
+                  scrollWheelZoom={false}
+                  className="det-mapa-leaflet"
+                >
+                  <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution="&copy; OpenStreetMap"
+                  />
+                  <CircleMarker
+                    center={[o.latitude, o.longitude]}
+                    radius={14}
+                    pathOptions={{ color: "#ffffff", weight: 3, fillColor: "#c1543a", fillOpacity: 1 }}
+                  >
+                    <Tooltip permanent direction="top" offset={[0, -12]}>
+                      {o.municipio.nome}
+                    </Tooltip>
+                  </CircleMarker>
+                </MapContainer>
                 <span className="det-coordenadas">
                   {graus(o.latitude, "N", "S")} · {graus(o.longitude, "E", "W")}
                 </span>

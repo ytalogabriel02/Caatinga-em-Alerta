@@ -54,7 +54,6 @@
 .det-cartao-mapa { padding: 0; }
 .det-cartao-topo { padding: 28px 30px 8px; }
 .det-mapa { position: relative; height: 270px; overflow: hidden; }
-.det-mapa svg { display: block; width: 100%; height: 100%; }
 .det-coordenadas { position: absolute; bottom: 14px; left: 14px; padding: 6px 10px; background: var(--cor-branco); font-size: 0.58rem; color: var(--cor-primaria); }
 
 /* linha do tempo */
@@ -92,3 +91,6 @@
   .det-cartao { padding: 22px 20px; }
   .det-cartao-topo { padding: 22px 20px 8px; }
 }
+
+.det-mapa-leaflet { width: 100%; height: 100%; }
+.det-coordenadas { z-index: 1000; }
