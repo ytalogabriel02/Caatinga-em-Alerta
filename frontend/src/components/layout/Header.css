@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-md);
-  min-height: 80px;
+  min-height: 72px;
 }
 
 .cabecalho-conta {
@@ -18,27 +18,52 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.9rem;
+  max-width: 220px;
+  font-size: 0.85rem;
   font-weight: 600;
 }
 
+.cabecalho-denuncia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cabecalho-conta .botao-contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabecalho-menu-botao {
+  display: none;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--cor-primaria);
+  cursor: pointer;
+}
+
+/* ---------- barra verde ---------- */
 .menu {
   background: var(--cor-primaria);
 }
 
 .menu-links {
   display: flex;
-  padding: 0; /* o espaço já está em cada link; assim o primeiro alinha com a logo */
   gap: var(--espaco-sm);
-  overflow-x: auto; /* no celular, o menu rola para o lado */
-  scrollbar-width: none;
+  padding: 0; /* o espaço já está em cada link; assim o primeiro alinha com a logo */
 }
 
 .menu-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 14px var(--espaco-md);
   border-bottom: 3px solid transparent;
   color: var(--cor-texto-suave-sobre-escuro);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -55,4 +80,43 @@
 .menu-links a.active {
   border-bottom-color: var(--cor-dourado);
   color: var(--cor-branco);
+}
+
+/* ---------- celular: menu hambúrguer ---------- */
+@media (max-width: 800px) {
+  .cabecalho-menu-botao {
+    display: inline-flex;
+  }
+
+  .cabecalho-nome {
+    display: none;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu.aberto {
+    display: block;
+  }
+
+  .menu-links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu-links a {
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+  }
+
+  .menu-links a.active {
+    border-left-color: var(--cor-dourado);
+  }
+}
+
+@media (max-width: 520px) {
+  .cabecalho-conta .botao-contorno {
+    padding-inline: 12px;
+  }
 }

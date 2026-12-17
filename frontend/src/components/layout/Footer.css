@@ -1,12 +1,12 @@
 .rodape {
   background: var(--cor-rodape);
   color: var(--cor-texto-suave-sobre-escuro);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .rodape-colunas {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2.6fr 1fr 1fr;
   gap: var(--espaco-xl);
   padding-top: 56px;
   padding-bottom: var(--espaco-xl);

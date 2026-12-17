@@ -1,0 +1,41 @@
+.perfil { padding-bottom: 90px; }
+
+.perf-eyebrow { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cor-destaque); }
+
+/* ---------- faixa do topo ---------- */
+.perf-faixa { padding: 56px 0 40px; background: var(--cor-faixa); border-bottom: 1px solid var(--cor-borda); }
+.perf-faixa h1 { margin: var(--espaco-md) 0 var(--espaco-sm); font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1.05; }
+.perf-faixa p { color: var(--cor-texto-claro); font-size: 0.85rem; }
+
+.perf-quem { display: flex; align-items: center; gap: 16px; margin-top: var(--espaco-lg); }
+.perf-avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--cor-primaria); color: var(--cor-branco); font-family: var(--fonte-titulo); font-size: 1.4rem; }
+.perf-quem b { display: block; font-size: 0.9rem; color: var(--cor-primaria); }
+.perf-quem small { font-size: 0.68rem; color: var(--cor-texto-claro); }
+
+/* ---------- corpo ---------- */
+.perf-corpo { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; margin-top: 40px; align-items: start; }
+
+/* menu */
+.perf-menu { padding: 10px; background: var(--cor-branco); border: 1px solid var(--cor-borda); }
+.perf-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 0; background: none; font: inherit; font-size: 0.75rem; color: var(--cor-primaria); text-align: left; }
+.perf-item.ativo { background: var(--cor-faixa); font-weight: 700; }
+.perf-sair { margin-top: 10px; border-top: 1px solid var(--cor-borda); color: var(--cor-destaque); cursor: pointer; }
+.perf-sair:hover { background: #fbece8; }
+
+/* cartão */
+.perf-cartao { padding: 36px 40px 44px; background: var(--cor-branco); border: 1px solid var(--cor-borda); }
+.perf-cartao h2 { margin: var(--espaco-sm) 0 0; padding-bottom: 24px; border-bottom: 1px solid var(--cor-borda); font-size: 1.9rem; }
+
+.perf-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin-top: 28px; }
+.perf-campo label { display: block; margin-bottom: 8px; font-size: 0.65rem; color: var(--cor-texto-claro); }
+.perf-campo div { padding: 14px 16px; border: 1px solid var(--cor-borda); background: var(--cor-fundo); font-size: 0.8rem; color: var(--cor-texto); word-break: break-word; }
+
+/* ---------- tablet e celular ---------- */
+@media (max-width: 900px) {
+  .perf-corpo { grid-template-columns: 1fr; }
+  .perf-menu { display: flex; }
+  .perf-item { width: auto; flex: 1; }
+  .perf-sair { margin-top: 0; border-top: 0; }
+  .perf-cartao { padding: 26px 20px 30px; }
+  .perf-campos { grid-template-columns: 1fr; }
+}

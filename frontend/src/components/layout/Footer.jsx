@@ -9,24 +9,25 @@ export default function Footer() {
         <div>
           <Logo claro />
           <p className="rodape-frase">
-            Informação e participação para proteger o único bioma exclusivamente brasileiro.
+            Monitoramento e conscientização sobre queimadas e desmatamento no Alto Oeste Potiguar.
           </p>
         </div>
 
-        <nav aria-labelledby="rodape-plataforma">
-          <h2 id="rodape-plataforma">Plataforma</h2>
+        <nav aria-labelledby="rodape-navegue">
+          <h2 id="rodape-navegue">Navegue</h2>
           <ul>
-            <li><Link to="/ocorrencias">Listar ocorrências</Link></li>
-            <li><Link to="/mapa">Mapa interativo</Link></li>
-            <li><Link to="/registrar">Registrar ocorrência</Link></li>
+            <li><Link to="/mapa">Mapa de ocorrências</Link></li>
+            <li><Link to="/educacao">Conteúdos educativos</Link></li>
+            <li><Link to="/registrar">Fazer denúncia</Link></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="rodape-projeto">
-          <h2 id="rodape-projeto">Projeto</h2>
+          <h2 id="rodape-projeto">O projeto</h2>
           <ul>
-            <li><Link to="/">Início</Link></li>
-            <li><Link to="/educacao">Conteúdos educativos</Link></li>
+            <li><Link to="/educacao">Sobre a Caatinga</Link></li>
+            <li><a href="/#sobre">Nossa iniciativa</a></li>
+            <li><Link to="/ocorrencias">Ocorrências registradas</Link></li>
           </ul>
         </nav>
       </div>
