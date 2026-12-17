@@ -1,0 +1,211 @@
+.login {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+  background: var(--cor-fundo);
+}
+
+/* ---- lado esquerdo: foto + frase ---- */
+.login-painel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--espaco-lg) var(--espaco-xl);
+  color: var(--cor-branco);
+  background:
+    linear-gradient(180deg, rgba(0, 43, 31, 0.3) 0%, rgba(0, 43, 31, 0.1) 45%, rgba(0, 43, 31, 0.88) 100%),
+    url("../../assets/imagens/cacto-verde.jpg") center / cover;
+}
+
+.login-citacao h2 {
+  max-width: 11em;
+  margin: var(--espaco-sm) 0 var(--espaco-md);
+  color: var(--cor-branco);
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.login-citacao p {
+  font-size: 0.85rem;
+  color: var(--cor-texto-sobre-escuro);
+}
+
+.login-local {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  margin-top: var(--espaco-lg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.login-eyebrow {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.login-eyebrow-dourado {
+  color: var(--cor-dourado);
+}
+
+/* ---- lado direito: formulário ---- */
+.login-lado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-xl) var(--espaco-lg);
+}
+
+.login-conteudo {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--espaco-xl);
+  font-size: 0.75rem;
+  color: var(--cor-texto-claro);
+}
+
+.login-voltar:hover {
+  color: var(--cor-primaria);
+}
+
+.login-icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--espaco-lg);
+  background: #e0e8df;
+  color: var(--cor-primaria);
+}
+
+.login-conteudo h1 {
+  margin: var(--espaco-sm) 0 var(--espaco-md);
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.login-subtitulo {
+  margin-bottom: var(--espaco-lg);
+  font-size: 0.85rem;
+  color: var(--cor-texto-claro);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-campo label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+.login-campo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.login-esqueci {
+  font-size: 0.7rem;
+  color: var(--cor-destaque);
+}
+
+.login-entrada {
+  position: relative;
+}
+
+.login-entrada input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 42px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-branco);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--cor-primaria);
+}
+
+.login-entrada input:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
+}
+
+.login-entrada-icone {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--cor-texto-claro);
+}
+
+.login-olho {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-claro);
+}
+
+.login-manter {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  font-size: 0.7rem;
+  color: var(--cor-texto-claro);
+}
+
+.login-manter input {
+  accent-color: var(--cor-primaria);
+}
+
+.login-botao {
+  width: 100%;
+  height: 46px;
+  border-radius: 0;
+}
+
+.login-rodape {
+  margin-top: var(--espaco-lg);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--cor-texto-claro);
+}
+
+.login-rodape a {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+/* celular e tablet: some a foto e fica só o formulário */
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login-painel {
+    display: none;
+  }
+}
