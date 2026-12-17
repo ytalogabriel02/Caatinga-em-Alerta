@@ -1,0 +1,63 @@
+/* Centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 0 var(--espaco-md);
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-sm);
+  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.botao-contorno {
+  border-color: var(--cor-primaria);
+  background: transparent;
+  color: var(--cor-primaria);
+}
+
+.botao-contorno:hover {
+  background: var(--cor-primaria);
+  color: var(--cor-texto-sobre-escuro);
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-primaria);
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.logo-texto strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.logo-claro {
+  color: var(--cor-branco);
+}
+
+.logo-claro .logo-texto span {
+  color: var(--cor-dourado);
+}
+
+
+

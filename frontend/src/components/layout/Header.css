@@ -1,0 +1,58 @@
+.cabecalho-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  min-height: 80px;
+}
+
+.cabecalho-conta {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+  min-width: 0;
+}
+
+/* nome comprido é cortado com "..." em vez de quebrar o cabeçalho */
+.cabecalho-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.menu {
+  background: var(--cor-primaria);
+}
+
+.menu-links {
+  display: flex;
+  padding: 0; /* o espaço já está em cada link; assim o primeiro alinha com a logo */
+  gap: var(--espaco-sm);
+  overflow-x: auto; /* no celular, o menu rola para o lado */
+  scrollbar-width: none;
+}
+
+.menu-links a {
+  padding: 14px var(--espaco-md);
+  border-bottom: 3px solid transparent;
+  color: var(--cor-texto-suave-sobre-escuro);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-links a:focus-visible {
+  outline-offset: -3px;
+}
+
+.menu-links a:hover {
+  color: var(--cor-branco);
+}
+
+/* o NavLink coloca a classe "active" no link da página atual */
+.menu-links a.active {
+  border-bottom-color: var(--cor-dourado);
+  color: var(--cor-branco);
+}

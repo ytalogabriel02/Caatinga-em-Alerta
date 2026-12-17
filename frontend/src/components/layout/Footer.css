@@ -1,0 +1,54 @@
+.rodape {
+  background: var(--cor-rodape);
+  color: var(--cor-texto-suave-sobre-escuro);
+  font-size: 0.9rem;
+}
+
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--espaco-xl);
+  padding-top: 56px;
+  padding-bottom: var(--espaco-xl);
+}
+
+.rodape-frase {
+  max-width: 340px;
+  margin-top: var(--espaco-md);
+}
+
+.rodape h2 {
+  margin-bottom: var(--espaco-md);
+  color: var(--cor-dourado);
+  font-family: var(--fonte-base);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rodape li {
+  margin-bottom: 10px;
+}
+
+.rodape li a:hover {
+  color: var(--cor-branco);
+  text-decoration: underline;
+}
+
+.rodape-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-md) 0 var(--espaco-lg);
+  border-top: 1px solid var(--cor-linha-sobre-escuro);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .rodape-colunas {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-lg);
+  }
+}

@@ -5,6 +5,7 @@
   --cor-destaque: #c1543a;        /* terracota: botões de ação (CTAs) */
   --cor-destaque-hover: #a8432e;  /* estimativa, pra hover */
   --cor-aviso: #d99a4e;           /* âmbar: tag "Desmatamento", "Em validação" */
+  --cor-dourado: #deb87a;         /* dourado: link ativo do menu e títulos do rodapé */
 
   /* --- Cores de status (estimadas, confira no Figma se precisar de exatidão) --- */
   --cor-sucesso: #2e6b4f;   /* "Confirmada" / "Resolvida" */
@@ -12,7 +13,9 @@
   --cor-perigo: #c1543a;    /* reaproveita o terracota pra "Queimada" / erros */
 
   /* --- Fundo e superfícies --- */
-  --cor-fundo: #f4f0e8;     /* creme: fundo geral do site */
+  --cor-fundo: #faf8f3;     /* quase branco: fundo geral do site */
+  --cor-faixa: #f4f0e8;     /* creme: faixa de título das páginas */
+  --cor-rodape: #002b1f;    /* verde bem escuro: rodapé */
   --cor-branco: #ffffff;    /* cards, inputs */
   --cor-borda: #e3dfd4;     /* bordas de input e divisórias (estimativa) */
 
@@ -20,10 +23,12 @@
   --cor-texto: #1f2421;        /* texto principal (estimativa, escuro neutro) */
   --cor-texto-claro: #6b6b63;  /* texto secundário/legendas (estimativa) */
   --cor-texto-sobre-escuro: #f4f0e8; /* texto em cima do verde escuro/terracota */
+  --cor-texto-suave-sobre-escuro: #b3c4bb; /* texto secundário em cima do verde escuro */
+  --cor-linha-sobre-escuro: #1d4638; /* divisória em cima do verde escuro */
 
   /* --- Tipografia --- */
-  --fonte-titulo: "Playfair Display", Georgia, serif; /* serifada dos títulos — confirme o nome exato no Figma */
-  --fonte-base: "Inter", "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: "DM Serif Display", Georgia, serif; /* títulos */
+  --fonte-base: "Manrope", "Segoe UI", Arial, sans-serif; /* textos */
 
   /* --- Espaçamentos --- */
   --espaco-xs: 4px;
@@ -32,7 +37,17 @@
   --espaco-lg: 32px;
   --espaco-xl: 48px;
 
+  /* --- Largura máxima do conteúdo --- */
+  --largura-conteudo: 1180px;
+
   /* --- Bordas --- */
   --raio-padrao: 8px;
   --raio-pill: 999px; /* pras tags arredondadas tipo "QUEIMADA" */
+  --cor-fundo: #faf8f3;
+  --cor-dourado: #deb87a;
+  --cor-faixa: #f4f0e8;
+  --cor-rodape: #002b1f;
+  --cor-texto-suave-sobre-escuro: #b3c4bb;
+  --cor-linha-sobre-escuro: #1d4638;
+  --largura-conteudo: 1180px;
 }
