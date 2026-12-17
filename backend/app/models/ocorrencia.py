@@ -18,7 +18,7 @@ class Ocorrencia(Base):
 
     usuario_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("usuarios.id"))
     nivel_risco: Mapped[str] = mapped_column(Enum("baixo", "medio", "alto", name="nivel_risco"))
-    prioridade: Mapped[str] = mapped_column(Enum("normal", "alta", "urgente", name="prioridade_ocorrencia"))
+    prioridade: Mapped[str] = mapped_column(Enum("normal", "alta", "urgente", name="prioridade_ocorrencia"), default="normal")
     origem_registro: Mapped[str] = mapped_column(Enum("cidadao", "monitor", "sistema", name="origem_registro"))
     anonima: Mapped[bool] = mapped_column(default=False)
 
@@ -27,3 +27,8 @@ class Ocorrencia(Base):
     longitude: Mapped[Decimal] = mapped_column(Numeric(9, 6))
 
     data_registro: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    tipo: Mapped["TipoOcorrencia"] = relationship(lazy="selectin")
+    status: Mapped["StatusOcorrencia"] = relationship(lazy="selectin")
+    municipio: Mapped["Municipio"] = relationship(lazy="selectin")
+    usuario: Mapped["Usuario | None"] = relationship(lazy="selectin")
