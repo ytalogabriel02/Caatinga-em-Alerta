@@ -115,8 +115,18 @@
   }
 }
 
+/* telas estreitas: o botão de denúncia vira só o ícone, para o menu caber */
 @media (max-width: 520px) {
-  .cabecalho-conta .botao-contorno {
-    padding-inline: 12px;
+  .cabecalho-topo,
+  .cabecalho-conta {
+    gap: var(--espaco-sm);
+  }
+
+  .cabecalho-conta .botao {
+    padding-inline: 10px;
+  }
+
+  .cabecalho-denuncia-texto {
+    display: none;
   }
 }

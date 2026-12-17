@@ -119,7 +119,7 @@
 @media (max-width: 900px) {
   .reg-faixa-conteudo { flex-direction: column; align-items: flex-start; }
   .reg-corpo { grid-template-columns: 1fr; gap: 28px; }
-  .reg-etapas ol { flex-direction: row; gap: 16px; }
+  .reg-etapas ol { flex-direction: row; flex-wrap: wrap; gap: 16px; }
   .reg-etapas li { padding-bottom: 0; }
   .reg-etapas li::before, .reg-etapas small, .reg-protegidos { display: none; }
   .reg-cartao { padding: 28px 20px; }

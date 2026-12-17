@@ -320,6 +320,7 @@
   .inicio-mapa { height: 320px; }
   .inicio-popup { display: none; }
   .inicio-hero-cartao { position: static; margin-top: var(--espaco-lg); width: auto; }
+  .inicio-descubra { display: none; } /* ficaria por cima do cartão */
   .inicio-observatorio-rodape { flex-direction: column; gap: var(--espaco-md); align-items: flex-start; }
   .inicio-bioma-temas { flex-wrap: wrap; }
   .inicio-conteudo-grande { grid-template-columns: 1fr; }
