@@ -37,8 +37,9 @@ export default function Header() {
             </Link>
           )}
 
-          <Link to="/registrar" className="botao botao-destaque cabecalho-denuncia">
-            <Icone nome="pino" tamanho={16} /> Fazer denúncia
+          <Link to="/registrar" className="botao botao-destaque cabecalho-denuncia" aria-label="Fazer denúncia">
+            <Icone nome="pino" tamanho={16} />
+            <span className="cabecalho-denuncia-texto">Fazer denúncia</span>
           </Link>
 
           <button
