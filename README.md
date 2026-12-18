@@ -30,24 +30,34 @@ Existem dados públicos de monitoramento por satélite (INPE, MapBiomas), mas el
 | Parte | O que usamos |
 |---|---|
 | Backend | Python 3.14, FastAPI, SQLAlchemy 2 (assíncrono), Pydantic, PostgreSQL 17, JWT, bcrypt. Gerenciado com `uv` |
-| Frontend | React 19, Vite, React Router, axios. JavaScript e CSS puro |
+| Frontend | React 19, Vite, React Router, axios e Leaflet (mapas). JavaScript e CSS puro |
 | Protótipo | Figma Make |
 
 ## Funcionalidades
-
-> Confira esta tabela com o que está na `main` antes de entregar.
 
 | Funcionalidade | Situação |
 |---|---|
 | Cadastro, login (JWT) e usuário logado | [x] |
 | Listas de apoio: municípios, tipos de ocorrência e status | [x] |
 | Trilhas de aprendizagem e conteúdos educativos | [x] |
-| Fotos da ocorrência | [x] |
 | Página inicial e página de educação | [x] |
-| Registro de ocorrência (com localização) | [ ] |
-| Listagem com filtros e detalhe da ocorrência | [ ] |
-| Mapa de ocorrências | [ ] |
+| Registro de ocorrência em 3 passos, com localização no mapa | [x] |
+| Fotos da ocorrência (por link da imagem) | [x] |
+| Listagem com busca e filtros, e detalhe da ocorrência | [x] |
+| Mapa de ocorrências, com focos de queimada (INPE) e desmatamento (PRODES) | [x] |
+| Perfil do usuário (somente consulta) | [x] |
+| Layout responsivo (celular, tablet e computador) | [x] |
+| Edição do perfil | [ ] |
+| Histórico e mudança de status da ocorrência | [ ] |
 | Órgãos responsáveis e encaminhamentos | [ ] |
+| Notificações | [ ] |
+
+## Site publicado
+
+| Parte | Onde está |
+|---|---|
+| Frontend (Vercel) | https://caatinga-em-alerta.vercel.app |
+| API (Render) | https://caatingaemalerta.onrender.com (documentação em `/docs`) |
 
 ## Como rodar o projeto
 
@@ -115,7 +125,7 @@ Não conseguimos acessar as versões antigas do nosso protótipo, por isso, a se
 | Integrante | Responsabilidades |
 |---|---|
 | João Felipe | Base do backend, usuários e login, segurança (JWT), ocorrências e mapa |
-| Maria Victória | Estrutura do frontend, cadastro, login, listagem, detalhe e registro de ocorrência |
+| Maria Victória | Estrutura do frontend, cadastro, login, listagem, detalhe e registro de ocorrência, perfil, cabeçalho e rodapé, visual do mapa |
 | Ytalo Gabriel | Contrato da API, seed, cadastros de apoio (municípios, tipos, status), educação (trilhas e conteúdos), fotos, páginas Início e Educação, diagrama do banco, testes e documentação |
 
 ## Fontes

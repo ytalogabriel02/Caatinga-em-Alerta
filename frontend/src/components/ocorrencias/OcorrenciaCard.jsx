@@ -18,6 +18,7 @@ function tipoDoStatus(nome) {
 
 export default function OcorrenciaCard({ ocorrencia: o }) {
   const [fotoBuscada, setFotoBuscada] = useState(null);
+  const [fotoFalhou, setFotoFalhou] = useState(false);
 
   // Se a lista não trouxer a foto de capa, busca a primeira foto da ocorrência
   useEffect(() => {
@@ -40,8 +41,13 @@ export default function OcorrenciaCard({ ocorrencia: o }) {
   return (
     <article className="oc-card">
       <div className="oc-card-imagem">
-        {imagem ? (
-          <img src={imagem} alt={`Foto da ocorrência: ${o.titulo}`} loading="lazy" />
+        {imagem && !fotoFalhou ? (
+          <img
+            src={imagem}
+            alt={`Foto da ocorrência: ${o.titulo}`}
+            loading="lazy"
+            onError={() => setFotoFalhou(true)}
+          />
         ) : (
           <div className="oc-card-sem-foto" />
         )}

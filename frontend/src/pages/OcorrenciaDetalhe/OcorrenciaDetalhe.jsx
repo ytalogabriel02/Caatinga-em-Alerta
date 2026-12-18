@@ -158,7 +158,15 @@ export default function OcorrenciaDetalhe() {
           <div className="det-principal">
             <figure className="det-foto">
               {foto ? (
-                <img src={foto.url_imagem} alt={`Foto da ocorrência: ${o.titulo}`} />
+                <img
+                  src={foto.url_imagem}
+                  alt={`Foto da ocorrência: ${o.titulo}`}
+                  // link que não abre sai da galeria
+                  onError={() => {
+                    setFotos((lista) => lista.filter((f) => f.id !== foto.id));
+                    setFotoAtual(0);
+                  }}
+                />
               ) : (
                 <div className="det-sem-foto">Esta ocorrência ainda não tem fotos.</div>
               )}

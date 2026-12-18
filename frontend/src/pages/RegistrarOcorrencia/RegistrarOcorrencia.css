@@ -84,6 +84,9 @@
 .reg-fotos { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px 24px; margin-bottom: 28px; border: 1px dashed #b9b29a; background: #f4f0e8; color: var(--cor-primaria); text-align: center; }
 .reg-fotos b { font-size: 0.78rem; }
 .reg-fotos small { font-size: 0.62rem; color: var(--cor-texto-claro); }
+.reg-arquivo { position: relative; margin-top: 8px; }
+.reg-arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.reg-arquivo:focus-within { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
 .reg-fotos-linha { display: flex; gap: 10px; width: 100%; max-width: 520px; margin-top: 8px; }
 .reg-fotos-linha input { flex: 1; padding: 0 12px; height: 38px; border: 1px solid var(--cor-borda); background: var(--cor-branco); font: inherit; font-size: 0.72rem; border-radius: 0; }
 .reg-fotos-lista { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; margin-top: 12px; text-align: left; }

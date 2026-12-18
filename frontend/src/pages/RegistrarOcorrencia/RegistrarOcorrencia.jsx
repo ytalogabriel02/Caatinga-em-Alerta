@@ -27,6 +27,7 @@ function criarDadosIniciais() {
     longitude: null,
     // passo 3
     fotos: [],
+    enviandoFoto: false,
     anonima: false,
     declaro: false,
   };
@@ -46,7 +47,8 @@ function validar(passo, dados) {
     if (dados.latitude === null) erros.latitude = "Marque o local da ocorrência no mapa.";
   }
   if (passo === 3) {
-    if (!dados.declaro) erros.declaro = "Marque a declaração para enviar.";
+    if (dados.enviandoFoto) erros.declaro = "Espere a foto terminar de carregar.";
+    else if (!dados.declaro) erros.declaro = "Marque a declaração para enviar.";
   }
   return erros;
 }
