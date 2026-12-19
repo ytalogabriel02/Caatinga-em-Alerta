@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listarConteudosEducativos } from "../../services/conteudosEducativos";
-import { buscarResumoOcorrencias } from "../../services/ocorrencias";
+import { buscarResumoOcorrencias, listarOcorrencias } from "../../services/ocorrencias";
+import { listarTiposOcorrencia } from "../../services/municipios";
+import { formatarDataHora } from "../../utils/formatarData";
 import { rotuloCategoria } from "../Educacao/categorias";
 import Icone from "../../components/common/Icone";
 import biomaImg from "../../assets/imagens/bioma-pedras.jpg";
@@ -34,6 +36,8 @@ function resumir(texto, limite) {
 export default function Inicio() {
   const [conteudos, setConteudos] = useState([]);
   const [resumo, setResumo] = useState(null);
+  const [tipos, setTipos] = useState([]); // [{ id, nome, total }]
+  const [recente, setRecente] = useState(null); // última ocorrência registrada
 
   useEffect(() => {
     // Cada busca é independente: se uma falhar, a outra continua funcionando.
@@ -44,6 +48,23 @@ export default function Inicio() {
     buscarResumoOcorrencias()
       .then(setResumo)
       .catch(() => setResumo(null));
+      
+    listarOcorrencias({ limite: 1 })
+      .then((dados) => setRecente(dados.itens[0] ?? null))
+      .catch(() => setRecente(null));
+
+    // quantas ocorrências existem de cada tipo
+    listarTiposOcorrencia()
+      .then((lista) =>
+        Promise.all(
+          lista.map(async (t) => {
+            const { total } = await listarOcorrencias({ tipo_id: t.id, limite: 1 });
+            return { id: t.id, nome: t.nome, total };
+          }),
+        ),
+      )
+      .then(setTipos)
+      .catch(() => setTipos([]));
   }, []);
 
   const cards = conteudos.length === 3 ? conteudos : PADRAO;
@@ -118,20 +139,28 @@ export default function Inicio() {
           {/* Ilustração do protótipo. O mapa de verdade (Leaflet) fica na página Mapa. */}
           <div className="inicio-observatorio">
             <div className="inicio-filtros">
-              <span className="inicio-eyebrow-claro">Filtrar ocorrências</span>
+              <span className="inicio-eyebrow-claro">Ocorrências por tipo</span>
               <ul>
-                <li><span><i className="ponto ponto-todos" />Todos</span><b>24</b></li>
-                <li><span><i className="ponto ponto-queimada" />Queimadas</span><b>17</b></li>
-                <li><span><i className="ponto ponto-desmat" />Desmatamento</span><b>7</b></li>
+                <li><span><i className="ponto ponto-todos" />Todos</span><b>{resumo?.total ?? "–"}</b></li>
+                {tipos.map((t) => (
+                  <li key={t.id}>
+                    <span>
+                      <i className={`ponto ${t.nome.toLowerCase().includes("queim") ? "ponto-queimada" : "ponto-desmat"}`} />
+                      {t.nome}
+                    </span>
+                    <b>{t.total}</b>
+                  </li>
+                ))}
               </ul>
               <div className="inicio-validacao">
                 <Icone nome="escudo" tamanho={18} />
                 <div>
                   <strong>Dados em validação</strong>
-                  <p>Registros comunitários são verificados antes da publicação.</p>
+                  <p>Registros da comunidade passam por verificação.</p>
                 </div>
               </div>
             </div>
+
 
             <div className="inicio-mapa">
               <svg viewBox="0 0 710 387" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -154,18 +183,19 @@ export default function Inicio() {
                   <text x="488" y="267">ALEXANDRIA</text>
                   <text x="89" y="323">LUÍS GOMES</text>
                 </g>
-                <circle cx="269" cy="134" r="17" fill="#c1543a" stroke="#fff" strokeWidth="2" />
-                <circle cx="415" cy="182" r="14" fill="#d99a4e" stroke="#fff" strokeWidth="2" />
-                <circle cx="131" cy="233" r="11" fill="#d99a4e" stroke="#fff" strokeWidth="2" />
-                <circle cx="543" cy="221" r="13" fill="#c1543a" stroke="#fff" strokeWidth="2" />
+               
               </svg>
 
-              <div className="inicio-popup">
-                <span className="inicio-popup-tipo"><i className="ponto ponto-queimada" />Queimada</span>
-                <strong>Zona rural de Pau dos Ferros</strong>
-                <small>Registrado hoje, 14:32 · Em validação</small>
-                <Link to="/ocorrencias">Ver detalhes <Icone nome="chevron" tamanho={12} /></Link>
-              </div>
+                            {recente && (
+                <div className="inicio-popup">
+                  <span className="inicio-popup-tipo">Último registro · {recente.tipo.nome}</span>
+                  <strong>{resumir(recente.titulo, 45)}</strong>
+                  <small>
+                    {recente.municipio.nome} · {formatarDataHora(recente.data_registro)} · {recente.status.nome}
+                  </small>
+                  <Link to={`/ocorrencias/${recente.id}`}>Ver detalhes <Icone nome="chevron" tamanho={12} /></Link>
+                </div>
+              )}
 
               <div className="inicio-zoom">
                 <span><Icone nome="mais" tamanho={14} /></span>
@@ -177,7 +207,7 @@ export default function Inicio() {
           <div className="inicio-observatorio-rodape">
             <span className="inicio-atualizacao">
               <i className="ponto ponto-ok" />
-              {resumo ? `${resumo.total} ocorrências registradas na plataforma` : "Última atualização: hoje"}
+              {resumo ? `${resumo.total} ocorrências registradas na plataforma` : "Registros enviados pela comunidade"}
             </span>
             <Link to="/registrar" className="inicio-botao-contorno">
               <Icone nome="pino" tamanho={16} /> Registrar uma ocorrência

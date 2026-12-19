@@ -193,7 +193,7 @@
 .inicio-validacao p { margin-top: 4px; font-size: 0.62rem; color: var(--cor-texto-suave-sobre-escuro); }
 
 .inicio-mapa { position: relative; overflow: hidden; }
-.inicio-mapa svg { display: block; width: 100%; height: 100%; }
+.inicio-mapa > svg { display: block; width: 100%; height: 100%; }
 
 .inicio-popup {
   position: absolute;

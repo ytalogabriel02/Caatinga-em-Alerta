@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import Logo from "../../components/common/Logo";
 import Icone from "../../components/common/Icone";
@@ -8,6 +8,7 @@ import "./Login.css";
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const de = useLocation().state?.de; // página que pediu o login
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -22,7 +23,7 @@ export default function Login() {
 
     try {
       await login(email, senha);
-      navigate("/");
+      navigate(de ?? "/", { replace: true });
     } catch (e) {
       if (e.response?.status === 401) {
         setErro("E-mail ou senha incorretos.");
@@ -65,7 +66,9 @@ export default function Login() {
           <span className="login-eyebrow">Bem-vindo de volta</span>
           <h1>Acesse sua conta.</h1>
           <p className="login-subtitulo">
-            Entre para acompanhar denúncias, validar registros e colaborar com o monitoramento.
+                        {de
+              ? "Entre para continuar."
+              : "Entre para acompanhar denúncias, validar registros e colaborar com o monitoramento."}
           </p>
 
           <form className="login-form" onSubmit={enviar}>

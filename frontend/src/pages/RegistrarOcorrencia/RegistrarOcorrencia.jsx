@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { criarOcorrencia, adicionarFoto } from "../../services/ocorrencias";
+import { apagarRascunho, lerRascunho, salvarRascunho } from "../../utils/rascunho";
 import Icone from "../../components/common/Icone";
 import PassoOqueAconteceu from "./PassoOqueAconteceu";
 import PassoOndeEQuando from "./PassoOndeEQuando";
@@ -30,6 +31,8 @@ function criarDadosIniciais() {
     enviandoFoto: false,
     anonima: false,
     declaro: false,
+    // preenchido depois que a API cria a ocorrência
+    criada_id: null,
   };
 }
 
@@ -55,11 +58,20 @@ function validar(passo, dados) {
 
 export default function RegistrarOcorrencia() {
   const navigate = useNavigate();
-  const [passo, setPasso] = useState(1);
-  const [dados, setDados] = useState(criarDadosIniciais);
+  // se havia um rascunho (a sessão venceu ou a página recarregou), continua dele
+  const [passo, setPasso] = useState(() => lerRascunho()?.passo ?? 1);
+  const [dados, setDados] = useState(() => lerRascunho()?.dados ?? criarDadosIniciais());
   const [erros, setErros] = useState({});
   const [enviando, setEnviando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState("");
+  const terminou = useRef(false);
+
+  // guarda o rascunho a cada mudança, até a pessoa enviar ou cancelar
+  useEffect(() => {
+    if (!terminou.current) {
+      salvarRascunho({ passo, dados: { ...dados, enviandoFoto: false } });
+    }
+  }, [passo, dados]);
 
   function alterar(campo, valor) {
     setDados((antigo) => ({ ...antigo, [campo]: valor }));
@@ -76,8 +88,16 @@ export default function RegistrarOcorrencia() {
     setPasso(passo + 1);
   }
 
+  // apaga o rascunho e sai da página
+  function sair(destino) {
+    terminou.current = true;
+    apagarRascunho();
+    navigate(destino);
+  }
+
   function voltarOuCancelar() {
-    if (passo === 1) navigate("/ocorrencias");
+    if (dados.criada_id) sair(`/ocorrencias/${dados.criada_id}`);
+    else if (passo === 1) sair("/ocorrencias");
     else setPasso(passo - 1);
   }
 
@@ -91,32 +111,45 @@ export default function RegistrarOcorrencia() {
     setEnviando(true);
     setErroEnvio("");
     try {
-      const criada = await criarOcorrencia({
-        titulo: dados.titulo.trim(),
-        descricao: dados.descricao.trim(),
-        tipo_id: dados.tipo_id,
-        municipio_id: Number(dados.municipio_id),
-        latitude: Number(dados.latitude.toFixed(6)),
-        longitude: Number(dados.longitude.toFixed(6)),
-        nivel_risco: dados.nivel_risco,
-        anonima: dados.anonima,
-      });
+      // numa nova tentativa a ocorrência já existe: só faltam as fotos
+      let id = dados.criada_id;
+      if (!id) {
+        const criada = await criarOcorrencia({
+          titulo: dados.titulo.trim(),
+          descricao: dados.descricao.trim(),
+          tipo_id: dados.tipo_id,
+          municipio_id: Number(dados.municipio_id),
+          latitude: Number(dados.latitude.toFixed(6)),
+          longitude: Number(dados.longitude.toFixed(6)),
+          nivel_risco: dados.nivel_risco,
+          anonima: dados.anonima,
+        });
+        id = criada.id;
+        alterar("criada_id", id);
+      }
 
-      // as fotos são enviadas uma a uma, depois de criar a ocorrência
+      // as fotos são enviadas uma a uma; as que falharem ficam na lista
+      const falharam = [];
       for (let i = 0; i < dados.fotos.length; i++) {
         try {
-          await adicionarFoto(criada.id, dados.fotos[i], i + 1);
+          await adicionarFoto(id, dados.fotos[i], i + 1);
         } catch {
-          // se uma foto falhar, a ocorrência já foi criada: segue em frente
+          falharam.push(dados.fotos[i]);
         }
       }
 
-      navigate(`/ocorrencias/${criada.id}`);
+      if (falharam.length > 0) {
+        alterar("fotos", falharam);
+        setErroEnvio(
+          `A ocorrência foi registrada, mas ${falharam.length} foto(s) não foram enviadas. Tente de novo ou continue sem elas.`,
+        );
+      } else {
+        sair(`/ocorrencias/${id}`);
+      }
     } catch (e) {
-      const status = e.response?.status;
-      if (status === 401) setErroEnvio("Sua sessão expirou. Entre de novo para enviar.");
-      else if (status === 422) setErroEnvio("Algum campo está inválido. Volte e revise os passos.");
-      else setErroEnvio("Não foi possível enviar. Confira se a API está ligada.");
+      // se a sessão venceu (401), o ProtectedRoute leva para o login e o rascunho fica guardado
+      if (e.response?.status === 422) setErroEnvio("Algum campo está inválido. Volte e revise os passos.");
+      else setErroEnvio("Não foi possível enviar. Tente de novo em instantes.");
     } finally {
       setEnviando(false);
     }
@@ -182,9 +215,13 @@ export default function RegistrarOcorrencia() {
             {passo === 3 && <PassoFotosEContato dados={dados} erros={erros} alterar={alterar} />}
           </section>
 
-          <div className="reg-botoes">
+                    <div className="reg-botoes">
             <button type="button" className="reg-btn reg-btn-contorno" onClick={voltarOuCancelar} disabled={enviando}>
-              {passo === 1 ? "Cancelar" : <><Icone nome="seta-esquerda" tamanho={16} /> Voltar</>}
+              {dados.criada_id
+                ? "Continuar sem as fotos"
+                : passo === 1
+                  ? "Cancelar"
+                  : <><Icone nome="seta-esquerda" tamanho={16} /> Voltar</>}
             </button>
             <span className="reg-etapa-texto">Etapa {passo} de {PASSOS.length}</span>
             <button
@@ -194,13 +231,13 @@ export default function RegistrarOcorrencia() {
               disabled={enviando}
             >
               {ultimo ? (
-                <>{enviando ? "Enviando..." : "Enviar ocorrência"} <Icone nome="check" tamanho={16} /></>
+                <>{enviando ? "Enviando..." : dados.criada_id ? "Tentar de novo" : "Enviar ocorrência"} <Icone nome="check" tamanho={16} /></>
               ) : (
                 <>Continuar <Icone nome="seta-direita" tamanho={16} /></>
               )}
             </button>
           </div>
-          {erroEnvio && <p className="reg-erro reg-erro-envio">{erroEnvio}</p>}
+          {erroEnvio && <p className="reg-erro reg-erro-envio" role="alert">{erroEnvio}</p>}
         </div>
       </div>
     </div>

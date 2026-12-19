@@ -14,7 +14,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import { listarOcorrencias } from "../../services/ocorrencias";
 import { listarTiposOcorrencia, listarStatusOcorrencia } from "../../services/municipios";
-import { formatarDataHora } from "../../utils/formatarData";
+import { formatarDataHora, lerData } from "../../utils/formatarData";
 import Icone from "../../components/common/Icone";
 import "./Mapa.css";
 
@@ -71,7 +71,7 @@ function passa(o, filtros, agora, ignorar) {
   if (ignorar !== "tipo" && filtros.tipoSel && o.tipo.id !== filtros.tipoSel) return false;
   if (ignorar !== "status" && filtros.statusOcultos.includes(o.status.id)) return false;
   if (filtros.busca.trim() && !semAcento(o.municipio.nome).includes(semAcento(filtros.busca.trim()))) return false;
-  if (filtros.periodo !== "todo" && agora - new Date(o.data_registro).getTime() > Number(filtros.periodo) * 86400000) {
+  if (filtros.periodo !== "todo" && agora - lerData(o.data_registro).getTime() > Number(filtros.periodo) * 86400000) {
     return false;
   }
   return true;

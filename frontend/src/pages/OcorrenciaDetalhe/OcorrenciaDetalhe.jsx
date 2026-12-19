@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { buscarOcorrencia, listarFotos } from "../../services/ocorrencias";
-import { formatarDataHora } from "../../utils/formatarData";
+import { formatarDataHora, lerData } from "../../utils/formatarData";
 import Icone from "../../components/common/Icone";
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -210,7 +210,7 @@ export default function OcorrenciaDetalhe() {
                   <Icone nome="calendario" tamanho={18} />
                   <div>
                     <b>Data e hora</b>
-                    <span>{new Date(o.data_registro).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}</span>
+                    <span>{lerData(o.data_registro).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}</span>
                   </div>
                 </li>
                 <li>

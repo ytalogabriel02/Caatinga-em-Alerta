@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { AuthContext } from "./authContexto";
 import { obterToken, login as loginServico, logout as logoutServico } from "../services/auth";
 import { buscarUsuarioLogado } from "../services/usuarios";
+import { apagarRascunho } from "../utils/rascunho";
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
@@ -12,14 +13,20 @@ export function AuthProvider({ children }) {
       if (obterToken()) {
         try {
           setUsuario(await buscarUsuarioLogado());
-        } catch (erro) {
-          if (erro.response?.status === 401) logoutServico();
-          setUsuario(null);
+        } catch {
+          setUsuario(null); // se o token venceu, o api.js já apagou
         }
       }
       setCarregando(false);
     }
     carregarUsuario();
+  }, []);
+
+  // o api.js avisa quando a sessão vence no meio do uso
+  useEffect(() => {
+    const aoExpirar = () => setUsuario(null);
+    window.addEventListener("sessao-expirada", aoExpirar);
+    return () => window.removeEventListener("sessao-expirada", aoExpirar);
   }, []);
 
   async function login(email, senha) {
@@ -29,6 +36,7 @@ export function AuthProvider({ children }) {
 
   function logout() {
     logoutServico();
+    apagarRascunho(); // quem usar o computador depois não vê o texto
     setUsuario(null);
   }
 
